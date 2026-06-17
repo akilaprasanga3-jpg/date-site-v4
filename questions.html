@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hey Sadeepa! 💕🐱</title>
+
+    <!-- EmailJS SDK for sending the answer to your email -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js">
+    </script>
+
+    <style>
+        :root {
+            --pink-light: #fff0f5;
+            --pink: #ffb6c1;
+            --pink-mid: #ff85a2;
+            --pink-dark: #e8577a;
+            --white: #fff;
+            --text: #5a3e4b;
+            --shadow: 0 8px 32px rgba(255, 133, 162, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffe0ec 0%, #ffc8d6 25%, #ffd6e0 50%, #ffc2d1 75%, #ffe0ec 100%);
+            background-size: 400% 400%;
+            animation: bgShift 12s ease infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', 'Poppins', 'Georgia', sans-serif;
+            overflow-x: hidden;
+            cursor: default;
+            position: relative;
+        }
+
+        @keyframes bgShift {
+            0%, 100% { background-position: 0% 50%; }
+            25% { background-position: 100% 0%; }
+            50% { background-position: 100% 100%; }
+            75% { background-position: 0% 100%; }
+        }
+
+        /* ============ FLOATING ELEMENTS CONTAINER ============ */
+        .floating-world {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floater {
+            position: absolute;
+            animation: floatUp linear infinite;
+            opacity: 0.7;
+            font-size: 1.5rem;
+            pointer-events: none;
+            user-select: none;
+            filter: drop-shadow(0 2px 4px rgba(255, 133, 162, 0.4));
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(105vh) rotate(0deg) scale(0.5); opacity: 0; }
+            5% { opacity: 0.7; }
+            85% { opacity: 0.6; }
+            100% { transform: translateY(-15vh) rotate(360deg) scale(1.3); opacity: 0; }
+        }
+
+        @keyframes floatDiagonal {
+            0% { transform: translate(0, 105vh) rotate(0deg) scale(0.4); opacity: 0; }
+            8% { opacity: 0.65; }
+            90% { opacity: 0.5; }
+            100% { transform: translate(80px, -15vh) rotate(300deg) scale(1.1); opacity: 0; }
+        }
+
+        @keyframes floatWiggle {
+            0% { transform: translateY(105vh) translateX(0) rotate(0deg) scale(0.5); opacity: 0; }
+            10% { opacity: 0.7; }
+            25% { transform: translateY(75vh) translateX(30px) rotate(15deg) scale(0.8); }
+            50% { transform: translateY(45vh) translateX(-25px) rotate(-10deg) scale(1); }
+            75% { transform: translateY(20vh) translateX(15px) rotate(8deg) scale(1.1); }
+            95% { opacity: 0.5; }
+            100% { transform: translateY(-15vh) translateX(-10px) rotate(-5deg) scale(1.3); opacity: 0; }
+        }
+
+        /* ============ PAGE CONTAINER ============ */
+        .page-container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 530px;
+        }
+
+        /* ============ PAGE 1 (YES/NO) ============ */
+        .page-1 {
+            display: block;
+            animation: pageIn 0.6s ease;
+        }
+        .page-1.hidden {
+            display: none;
+        }
+
+        /* ============ PAGE 2 (DETAILS) ============ */
+        .page-2 {
+            display: none;
+            animation: pageIn 0.6s ease;
+        }
+        .page-2.show {
+            display: block;
+        }
+
+        @keyframes pageIn {
+            0% { transform: translateY(30px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        /* ============ MAIN CARD ============ */
+        .main-card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 28px;
+            padding: 2.5rem 2rem 2rem;
+            width: 100%;
+            box-shadow: var(--shadow), 0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2.5px solid rgba(255, 182, 193, 0.5);
+        }
+
+        .main-card.shake {
+            animation: cardShake 0.6s ease;
+        }
+
+        @keyframes cardShake {
+            0%, 100% { transform: translateX(0); }
+            15% { transform: translateX(-8px) rotate(-1deg); }
+            30% { transform: translateX(8px) rotate(1deg); }
+            45% { transform: translateX(-6px) rotate(-0.5deg); }
+            60% { transform: translateX(6px) rotate(0.5deg); }
+            75% { transform: translateX(-3px); }
+            90% { transform: translateX(3px); }
+        }
+
+        /* Kitten ears on card */
+        .card-ears {
+            position: absolute;
+            top: -22px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 60px;
+            z-index: 11;
+        }
+        .card-ear {
+            width: 44px;
+            height: 50px;
+            background: #ffb6c1;
+            border-radius: 50% 50% 20% 20%;
+            position: relative;
+            box-shadow: 0 -3px 10px rgba(255, 133, 162, 0.3);
+            animation: earWiggle 3s ease-in-out infinite;
+        }
+        .card-ear::after {
+            content: '';
+            position: absolute;
+            inset: 8px 8px 12px 8px;
+            background: #ffc8d6;
+            border-radius: 50% 50% 30% 30%;
+        }
+        .card-ear.left { transform: rotate(-12deg); animation-delay: 0s; }
+        .card-ear.right { transform: rotate(12deg); animation-delay: 0.15s; }
+
+        @keyframes earWiggle {
+            0%, 100% { transform: rotate(-12deg); }
+            25% { transform: rotate(-18deg); }
+            50% { transform: rotate(-8deg); }
+            75% { transform: rotate(-16deg); }
+        }
+        .card-ear.right { animation-name: earWiggleRight; }
+        @keyframes earWiggleRight {
+            0%, 100% { transform: rotate(12deg); }
+            25% { transform: rotate(18deg); }
+            50% { transform: rotate(8deg); }
+            75% { transform: rotate(16deg); }
+        }
+
+        /* Kitten face at top */
+        .kitten-top {
+            font-size: 3.5rem;
+            margin-bottom: 0.3rem;
+            animation: kittenBounce 2s ease-in-out infinite;
+            display: inline-block;
+        }
+        @keyframes kittenBounce {
+            0%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-14px); }
+            50% { transform: translateY(0); }
+            70% { transform: translateY(-6px); }
+            85% { transform: translateY(0); }
+        }
+
+        /* Title */
+        .title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--pink-dark);
+            margin-bottom: 0.4rem;
+            letter-spacing: 0.02em;
+            text-shadow: 0 2px 8px rgba(232, 87, 122, 0.2);
+        }
+        .title .sparkle {
+            display: inline-block;
+            animation: sparklePop 1.5s ease-in-out infinite;
+        }
+        .title .sparkle:nth-child(1) { animation-delay: 0s; }
+        .title .sparkle:nth-child(2) { animation-delay: 0.5s; }
+        .title .sparkle:nth-child(3) { animation-delay: 1s; }
+
+        @keyframes sparklePop {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+
+        /* Question text */
+        .question-text {
+            font-size: 1.2rem;
+            color: var(--text);
+            margin-bottom: 1.2rem;
+            line-height: 1.6;
+            transition: all 0.4s ease;
+            min-height: 30px;
+        }
+        .question-text .emoji-inline {
+            font-size: 1.4rem;
+            display: inline-block;
+            animation: inlineWiggle 1.8s ease-in-out infinite;
+        }
+        @keyframes inlineWiggle {
+            0%, 100% { transform: rotate(0); }
+            25% { transform: rotate(12deg); }
+            75% { transform: rotate(-12deg); }
+        }
+
+        /* ============ DATE PREFERENCES ============ */
+        .pref-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--pink-dark);
+            margin-bottom: 1rem;
+        }
+        .pref-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+            justify-content: center;
+            margin-bottom: 1.2rem;
+        }
+        .pref-btn {
+            background: #fff;
+            border: 2.5px solid #f0c4d0;
+            border-radius: 50px;
+            padding: 0.65rem 1.4rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #c97a8e;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            outline: none;
+        }
+        .pref-btn:hover {
+            background: #fff5f7;
+            border-color: #ffb6c1;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(200, 150, 160, 0.25);
+        }
+        .pref-btn.selected {
+            background: linear-gradient(135deg, #ff85a2, #e8577a);
+            color: #fff;
+            border-color: #e8577a;
+            box-shadow: 0 4px 16px rgba(232, 87, 122, 0.35);
+            transform: scale(1.05);
+        }
+
+        /* ============ AVAILABILITY ============ */
+        .avail-label {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--pink-dark);
+            margin-bottom: 0.6rem;
+        }
+        .avail-textarea {
+            width: 100%;
+            max-width: 400px;
+            padding: 0.9rem 1.2rem;
+            border: 2.5px solid #f0c4d0;
+            border-radius: 18px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            color: var(--text);
+            background: rgba(255, 255, 255, 0.7);
+            resize: vertical;
+            min-height: 60px;
+            outline: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(200, 150, 160, 0.1);
+        }
+        .avail-textarea:focus {
+            border-color: #ffb6c1;
+            box-shadow: 0 4px 18px rgba(255, 133, 162, 0.2);
+            background: #fff;
+        }
+        .avail-textarea::placeholder {
+            color: #c9a8b2;
+            font-style: italic;
+        }
+        .avail-optional {
+            font-size: 0.8rem;
+            color: #b8909a;
+            margin-top: 0.3rem;
+            font-style: italic;
+        }
+
+        /* ============ BUTTONS ============ */
+        .buttons-row {
+            display: flex;
+            gap: 1.2rem;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            transition: all 0.4s ease;
+        }
+        .buttons-row.hidden-btns {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 50px;
+            padding: 0.9rem 2.2rem;
+            font-size: 1.15rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            letter-spacing: 0.03em;
+            position: relative;
+            overflow: hidden;
+            outline: none;
+            font-family: inherit;
+        }
+        .btn:active { transform: scale(0.93); }
+
+        /* Yes Button */
+        .btn-yes {
+            background: linear-gradient(135deg, #ff85a2, #e8577a);
+            color: #fff;
+            font-size: 1.35rem;
+            padding: 1rem 2.8rem;
+            box-shadow: 0 6px 24px rgba(232, 87, 122, 0.45);
+            animation: yesPulse 2.5s ease-in-out infinite;
+            z-index: 2;
+        }
+        .btn-yes:hover {
+            transform: translateY(-4px) scale(1.06);
+            box-shadow: 0 10px 32px rgba(232, 87, 122, 0.55);
+            background: linear-gradient(135deg, #ff9ab5, #f06085);
+        }
+        @keyframes yesPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+        }
+        .btn-yes.grow-bigger {
+            animation: yesGrow 0.5s ease forwards;
+        }
+        @keyframes yesGrow {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.15); }
+        }
+
+        /* No Button */
+        .btn-no {
+            background: #fff;
+            color: #c97a8e;
+            border: 2.5px solid #f0c4d0;
+            font-size: 1rem;
+            padding: 0.75rem 1.8rem;
+            box-shadow: 0 3px 12px rgba(200, 150, 160, 0.2);
+            transition: all 0.35s ease;
+        }
+        .btn-no:hover {
+            background: #fff5f7;
+            border-color: #e8b4c0;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 18px rgba(200, 150, 160, 0.3);
+        }
+        .btn-no.shrink {
+            transform: scale(0.85);
+            opacity: 0.7;
+        }
+
+        /* Submit button */
+        .submit-btn {
+            margin-top: 1.2rem;
+            background: linear-gradient(135deg, #ffb6c1, #ff85a2);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            padding: 0.8rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            letter-spacing: 0.03em;
+            box-shadow: 0 4px 16px rgba(255, 133, 162, 0.3);
+        }
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 22px rgba(255, 133, 162, 0.45);
+            background: linear-gradient(135deg, #ffc8d6, #ff9ab5);
+        }
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        /* Back button */
+        .back-text {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: #c97a8e;
+            cursor: pointer;
+            text-decoration: underline;
+            transition: color 0.3s;
+        }
+        .back-text:hover {
+            color: #e8577a;
+        }
+
+        /* Response area */
+        .response-area {
+            margin-top: 1.2rem;
+            min-height: 40px;
+            transition: all 0.5s ease;
+        }
+        .response-msg {
+            font-size: 1.1rem;
+            color: var(--text);
+            font-weight: 600;
+            animation: fadeInUp 0.5s ease;
+            text-align: center;
+            line-height: 1.5;
+        }
+        @keyframes fadeInUp {
+            0% { transform: translateY(15px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Celebration burst */
+        .celebration-burst {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+        .burst-particle {
+            position: absolute;
+            pointer-events: none;
+            animation: burstOut 1.2s cubic-bezier(0, 0.7, 0.3, 1) forwards;
+            font-size: 2rem;
+        }
+        @keyframes burstOut {
+            0% { transform: translate(0, 0) scale(0) rotate(0deg); opacity: 1; }
+            60% { opacity: 1; }
+            100% { transform: translate(var(--bx), var(--by)) scale(1.8) rotate(var(--br)); opacity: 0; }
+        }
+
+        /* Confetti canvas */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 99;
+        }
+
+        /* Sad kitten */
+        .sad-kitten {
+            font-size: 3rem;
+            animation: sadDrop 0.7s ease forwards;
+        }
+        @keyframes sadDrop {
+            0% { transform: translateY(-30px); opacity: 0; }
+            60% { transform: translateY(5px); }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Paw cursor trail */
+        .paw-trail {
+            position: fixed;
+            pointer-events: none;
+            z-index: 200;
+            font-size: 1.3rem;
+            animation: pawFade 0.8s ease-out forwards;
+        }
+        @keyframes pawFade {
+            0% { opacity: 0.8; transform: scale(1) rotate(0deg); }
+            100% { opacity: 0; transform: scale(0.3) rotate(40deg) translateY(-30px); }
+        }
+
+        /* Mobile */
+        @media (max-width: 480px) {
+            .main-card {
+                padding: 2rem 1.2rem 1.5rem;
+                border-radius: 22px;
+            }
+            .title { font-size: 1.5rem; }
+            .question-text { font-size: 1rem; min-height: 30px; }
+            .btn-yes { font-size: 1.1rem; padding: 0.8rem 2rem; }
+            .btn-no { font-size: 0.9rem; padding: 0.65rem 1.4rem; }
+            .card-ears { gap: 40px; top: -18px; }
+            .card-ear { width: 34px; height: 40px; }
+            .kitten-top { font-size: 2.5rem; }
+            .pref-btn { font-size: 0.85rem; padding: 0.55rem 1.1rem; }
+            .submit-btn { font-size: 1rem; padding: 0.7rem 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============ FLOATING WORLD ============ -->
+    <div class="floating-world" id="floatingWorld"></div>
+
+    <!-- ============ CELEBRATION BURST CONTAINER ============ -->
+    <div class="celebration-burst" id="celebrationBurst"></div>
+
+    <!-- ============ CONFETTI CANVAS ============ -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- ============ PAGE CONTAINER ============ -->
+    <div class="page-container">
+
+        <!-- ==================== PAGE 1: YES/NO ==================== -->
+        <div class="page-1" id="page1">
+            <div class="main-card" id="mainCard1">
+                <!-- Kitty ears -->
+                <div class="card-ears">
+                    <div class="card-ear left"></div>
+                    <div class="card-ear right"></div>
+                </div>
+
+                <!-- Kitten face -->
+                <div class="kitten-top">🐱</div>
+
+                <!-- Title -->
+                <h1 class="title">
+                    <span class="sparkle">✨</span> Hey Sadeepa! <span class="sparkle">✨</span>
+                </h1>
+
+                <!-- Question -->
+                <p class="question-text" id="questionText1">
+                    I have something really special to ask you...
+                    <span class="emoji-inline">💕</span>
+                </p>
+                <p class="question-text" id="mainQuestion1" style="font-weight:700; font-size:1.3rem; color:#e8577a;">
+                    Will you go on a date with me? 🥰🐱
+                </p>
+
+                <!-- Buttons -->
+                <div class="buttons-row" id="buttonsRow1">
+                    <button class="btn btn-yes" id="btnYes" onclick="handleYes()">
+                        Yes! 💖
+                    </button>
+                    <button class="btn btn-no" id="btnNo" onclick="handleNo()">
+                        No...
+                    </button>
+                </div>
+
+                <!-- Response area for page 1 -->
+                <div class="response-area" id="responseArea1"></div>
+            </div>
+        </div>
+
+        <!-- ==================== PAGE 2: DATE DETAILS ==================== -->
+        <div class="page-2" id="page2">
+            <div class="main-card" id="mainCard2">
+                <!-- Kitty ears -->
+                <div class="card-ears">
+                    <div class="card-ear left"></div>
+                    <div class="card-ear right"></div>
+                </div>
+
+                <!-- Kitten face -->
+                <div class="kitten-top">😻</div>
+
+                <!-- Title -->
+                <h1 class="title" style="font-size:1.6rem;">
+                    <span class="sparkle">✨</span> YAY! Let's Plan It! <span class="sparkle">✨</span>
+                </h1>
+
+                <!-- Question text -->
+                <p class="question-text" style="color:#e8577a; font-weight:600;">
+                    I'm so excited! 💕 Now tell me...
+                </p>
+
+                <!-- Date Preference Question -->
+                <p class="pref-title">🐱 What kind of date do you enjoy the most?</p>
+                <div class="pref-options" id="prefOptions">
+                    <button class="pref-btn" data-pref="Beach" onclick="selectPreference(this, 'Beach')">🏖️ Beach</button>
+                    <button class="pref-btn" data-pref="Movies" onclick="selectPreference(this, 'Movies')">🎬 Movies</button>
+                    <button class="pref-btn" data-pref="Little Walk" onclick="selectPreference(this, 'Little Walk')">🚶‍♀️ Little Walk</button>
+                    <button class="pref-btn" data-pref="Coffee Date" onclick="selectPreference(this, 'Coffee Date')">☕ Coffee Date</button>
+                </div>
+
+                <!-- Availability Question -->
+                <label class="avail-label" for="availabilityText">💕 So when are you free? Any comments...</label>
+                <textarea 
+                    class="avail-textarea" 
+                    id="availabilityText" 
+                    placeholder="Tell me your free days or anything else... 🐱"
+                    rows="3"
+                ></textarea>
+                <p class="avail-optional">✨ This is optional - you can leave it empty!</p>
+
+                <!-- Submit button -->
+                <button class="submit-btn" id="submitBtn" onclick="submitDetails()">
+                    Send my answers! 💌🐱
+                </button>
+
+                <!-- Response area for page 2 -->
+                <div class="response-area" id="responseArea2"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // ============================================================
+        //  EMAILJS CONFIGURATION - YOUR CREDENTIALS
+        // ============================================================
+        const EMAILJS_PUBLIC_KEY = 'Zblp5Qc7iqBy9av1P';
+        const EMAILJS_SERVICE_ID = 'service_qxjonc3';
+        
+        // Template 1: Sent immediately when YES is clicked (only {{answer}})
+        const EMAILJS_TEMPLATE_1 = 'template_yaq1ip8';
+        
+        // Template 2: Sent when details are submitted ({{answer}}, {{preference}}, {{availability}})
+        const EMAILJS_TEMPLATE_2 = 'template_xqyheiw';
+        
+        const YOUR_EMAIL = 'akilaprasanga3@gmail.com';
+
+        // Initialize EmailJS
+        let emailJSReady = false;
+        try {
+            emailjs.init(EMAILJS_PUBLIC_KEY);
+            emailJSReady = true;
+            console.log('✅ EmailJS initialized successfully!');
+        } catch (e) {
+            console.warn('⚠️ EmailJS init failed. Check your credentials.', e);
+        }
+
+        // ============================================================
+        //  STATE
+        // ============================================================
+        let noClickCount = 0;
+        let answerFinalized = false;
+        let selectedPreference = null;
+        let detailsSubmitted = false;
+        const maxNoClicks = 3;
+
+        // ============================================================
+        //  DOM ELEMENTS
+        // ============================================================
+        const page1 = document.getElementById('page1');
+        const page2 = document.getElementById('page2');
+        const mainCard1 = document.getElementById('mainCard1');
+        const questionText1 = document.getElementById('questionText1');
+        const mainQuestion1 = document.getElementById('mainQuestion1');
+        const buttonsRow1 = document.getElementById('buttonsRow1');
+        const btnYes = document.getElementById('btnYes');
+        const btnNo = document.getElementById('btnNo');
+        const responseArea1 = document.getElementById('responseArea1');
+        const responseArea2 = document.getElementById('responseArea2');
+        const celebrationBurst = document.getElementById('celebrationBurst');
+        const confettiCanvas = document.getElementById('confetti-canvas');
+        const floatingWorld = document.getElementById('floatingWorld');
+        const availabilityText = document.getElementById('availabilityText');
+        const submitBtn = document.getElementById('submitBtn');
+
+        // ============================================================
+        //  CREATE FLOATING ELEMENTS
+        // ============================================================
+        const floaterEmojis = [
+            '❤️', '💕', '💖', '💗', '💝', '💘', '🐾', '🐱', '😻', '🌸',
+            '💐', '🩷', '🎀', '✨', '🌟', '💫', '🐈', '🧶', '🍥', '🪽',
+            '💞', '♥️', '🩵', '😸', '💓',
+        ];
+
+        function createFloater() {
+            const el = document.createElement('span');
+            el.classList.add('floater');
+            el.textContent = floaterEmojis[Math.floor(Math.random() * floaterEmojis.length)];
+            el.style.left = Math.random() * 92 + '%';
+            el.style.fontSize = (Math.random() * 2 + 1.2) + 'rem';
+            const duration = Math.random() * 10 + 8;
+            el.style.animationDuration = duration + 's';
+            const animChoice = Math.random();
+            if (animChoice < 0.45) {
+                el.style.animationName = 'floatUp';
+            } else if (animChoice < 0.8) {
+                el.style.animationName = 'floatWiggle';
+            } else {
+                el.style.animationName = 'floatDiagonal';
+            }
+            el.style.animationDelay = '0s';
+            floatingWorld.appendChild(el);
+            setTimeout(() => {
+                if (el.parentNode) el.parentNode.removeChild(el);
+            }, (duration + 1) * 1000);
+        }
+
+        for (let i = 0; i < 18; i++) {
+            setTimeout(() => createFloater(), i * 400);
+        }
+        setInterval(() => {
+            if (floatingWorld.children.length < 30) {
+                createFloater();
+            }
+        }, 1500);
+
+        // ============================================================
+        //  PAW CURSOR TRAIL
+        // ============================================================
+        document.addEventListener('mousemove', (e) => {
+            if (Math.random() < 0.25) {
+                const paw = document.createElement('span');
+                paw.classList.add('paw-trail');
+                paw.textContent = '🐾';
+                paw.style.left = e.clientX + 'px';
+                paw.style.top = e.clientY + 'px';
+                document.body.appendChild(paw);
+                setTimeout(() => {
+                    if (paw.parentNode) paw.parentNode.removeChild(paw);
+                }, 800);
+            }
+        });
+
+        // ============================================================
+        //  SELECT DATE PREFERENCE
+        // ============================================================
+        function selectPreference(btn, preference) {
+            document.querySelectorAll('.pref-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            selectedPreference = preference;
+            console.log('Selected preference:', selectedPreference);
+        }
+
+        // ============================================================
+        //  SWITCH TO PAGE 2
+        // ============================================================
+        function switchToPage2() {
+            page1.classList.add('hidden');
+            page2.classList.add('show');
+            // Scroll to top smoothly
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            // Trigger celebration again on page 2
+            setTimeout(() => {
+                triggerCelebrationBurst();
+                triggerConfetti();
+            }, 400);
+        }
+
+        // ============================================================
+        //  HANDLE YES - Send first email, then go to page 2
+        // ============================================================
+        function handleYes() {
+            if (answerFinalized) return;
+            answerFinalized = true;
+
+            // Hide buttons
+            buttonsRow1.classList.add('hidden-btns');
+
+            // Update text on page 1
+            questionText1.innerHTML = '';
+            mainQuestion1.innerHTML =
+                '<span style="font-size:1.4rem;">YAYYYYY!!! 🎉💖🐱</span>';
+            mainQuestion1.style.color = '#e8577a';
+
+            responseArea1.innerHTML =
+                '<p class="response-msg" style="color:#e8577a;">💕 Sending your answer... Let\'s plan this date! 🐱✨</p>';
+
+            // Celebration burst
+            triggerCelebrationBurst();
+            triggerConfetti();
+
+            // SEND FIRST EMAIL (Template 1 - only {{answer}})
+            sendFirstEmail('YES! 🎉🐱💕');
+
+            // Switch to page 2 after a short delay
+            setTimeout(() => {
+                switchToPage2();
+            }, 1500);
+        }
+
+        // ============================================================
+        //  HANDLE NO (with confirmation loop)
+        // ============================================================
+        function handleNo() {
+            if (answerFinalized) return;
+            noClickCount++;
+
+            if (noClickCount === 1) {
+                questionText1.innerHTML =
+                    'Are you sure that\'s the correct answer? <span style="font-size:1.5rem;">🥺</span>';
+                mainQuestion1.innerHTML = 'Think about all the cute kittens... 🐱💕';
+                mainQuestion1.style.color = '#c97a8e';
+                btnNo.textContent = 'I\'m sure... 😔';
+                btnNo.classList.add('shrink');
+                btnYes.classList.add('grow-bigger');
+                responseArea1.innerHTML =
+                    '<p class="response-msg" style="color:#c97a8e;">The kittens would be so sad... look at this face: 😿</p>';
+                mainCard1.classList.add('shake');
+                setTimeout(() => mainCard1.classList.remove('shake'), 600);
+
+            } else if (noClickCount === 2) {
+                questionText1.innerHTML =
+                    'Really really sure? <span style="font-size:1.5rem;">💔</span>';
+                mainQuestion1.innerHTML =
+                    'This is your last chance to reconsider... the kittens are crying! 😿🐱💔';
+                mainQuestion1.style.color = '#b06075';
+                btnNo.textContent = 'Yes, I\'m really sure... 💔';
+                btnNo.classList.add('shrink');
+                btnNo.style.transform = 'scale(0.75)';
+                btnNo.style.opacity = '0.6';
+                btnYes.classList.add('grow-bigger');
+                btnYes.style.transform = 'scale(1.2)';
+                btnYes.style.animation = 'yesPulse 1.2s ease-in-out infinite';
+                responseArea1.innerHTML =
+                    '<p class="response-msg" style="color:#b06075;">🐱💔 <strong>Last chance!</strong> The kittens are hoping you\'ll change your mind...</p>';
+                mainCard1.classList.add('shake');
+                setTimeout(() => mainCard1.classList.remove('shake'), 600);
+
+            } else if (noClickCount >= maxNoClicks) {
+                answerFinalized = true;
+
+                // Send NO email (Template 1)
+                sendFirstEmail('No 💔🐱');
+
+                buttonsRow1.classList.add('hidden-btns');
+
+                questionText1.innerHTML = '';
+                mainQuestion1.innerHTML =
+                    '<span style="font-size:1.3rem;">Aww... okay... 💔</span><br><span style="font-size:0.9rem;">I respect your answer, Sadeepa.</span>';
+                mainQuestion1.style.color = '#8b5e6b';
+
+                responseArea1.innerHTML =
+                    '<div class="sad-kitten">😿💔</div>' +
+                    '<p class="response-msg" style="color:#8b5e6b; margin-top:0.5rem;">The kittens understand... but they\'ll miss the date. 🐱💔<br>Maybe someday the stars will align... ✨</p>';
+
+                mainCard1.style.transform = 'scale(0.97)';
+                setTimeout(() => { mainCard1.style.transform = 'scale(1)'; }, 400);
+
+                triggerGentleSparkles();
+            }
+        }
+
+        // ============================================================
+        //  SUBMIT DETAILS ON PAGE 2 - Send second email
+        // ============================================================
+        function submitDetails() {
+            if (detailsSubmitted) return;
+            detailsSubmitted = true;
+
+            const availability = availabilityText.value.trim();
+            const preference = selectedPreference || 'No preference selected';
+
+            // Disable all inputs
+            document.querySelectorAll('.pref-btn').forEach(b => {
+                b.style.pointerEvents = 'none';
+                if (!b.classList.contains('selected')) {
+                    b.style.opacity = '0.5';
+                }
+            });
+            availabilityText.disabled = true;
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending... 💌';
+
+            // Show response
+            if (selectedPreference && availability) {
+                responseArea2.innerHTML =
+                    '<p class="response-msg" style="color:#e8577a; font-size:1.1rem;">💕 Perfect! I\'ll check my schedule and plan something amazing! 🐱✨</p>';
+            } else if (selectedPreference) {
+                responseArea2.innerHTML =
+                    '<p class="response-msg" style="color:#e8577a; font-size:1.1rem;">💕 Great choice! I\'m excited already! 🐱✨</p>';
+            } else if (availability) {
+                responseArea2.innerHTML =
+                    '<p class="response-msg" style="color:#e8577a; font-size:1.1rem;">💕 Thanks for letting me know! Can\'t wait! 🐱✨</p>';
+            } else {
+                responseArea2.innerHTML =
+                    '<p class="response-msg" style="color:#e8577a; font-size:1.1rem;">💕 No worries! Just knowing you said YES is everything! 🐱✨</p>';
+            }
+
+            // SEND SECOND EMAIL (Template 2 - {{answer}}, {{preference}}, {{availability}})
+            sendSecondEmail('YES! 🎉🐱💕', preference, availability);
+
+            // Extra celebration
+            triggerCelebrationBurst();
+            setTimeout(() => triggerConfetti(), 500);
+
+            // Update button text
+            submitBtn.textContent = 'Sent! 💌✅';
+        }
+
+        // ============================================================
+        //  SEND FIRST EMAIL (Template 1 - only {{answer}})
+        // ============================================================
+        function sendFirstEmail(answer) {
+            if (!emailJSReady) {
+                console.log('📧 EmailJS not ready. First email answer:', answer);
+                return;
+            }
+
+            const templateParams = {
+                to_email: YOUR_EMAIL,
+                answer: answer,
+            };
+
+            emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_1, templateParams)
+                .then((response) => {
+                    console.log('✅ FIRST EMAIL SENT! Answer:', answer, '| Status:', response.status);
+                })
+                .catch((error) => {
+                    console.warn('⚠️ Failed to send first email:', error);
+                });
+        }
+
+        // ============================================================
+        //  SEND SECOND EMAIL (Template 2 - {{answer}}, {{preference}}, {{availability}})
+        // ============================================================
+        function sendSecondEmail(answer, preference, availability) {
+            if (!emailJSReady) {
+                console.log('📧 EmailJS not ready. Second email - Answer:', answer, '| Preference:', preference, '| Availability:', availability);
+                return;
+            }
+
+            const templateParams = {
+                to_email: YOUR_EMAIL,
+                answer: answer,
+                preference: preference,
+                availability: availability,
+            };
+
+            emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_2, templateParams)
+                .then((response) => {
+                    console.log('✅ SECOND EMAIL SENT! Answer:', answer, '| Preference:', preference, '| Status:', response.status);
+                })
+                .catch((error) => {
+                    console.warn('⚠️ Failed to send second email:', error);
+                });
+        }
+
+        // ============================================================
+        //  CELEBRATION BURST
+        // ============================================================
+        function triggerCelebrationBurst() {
+            const burstEmojis = ['❤️', '💕', '💖', '💗', '💝', '🐱', '😻', '✨', '🎉', '💐', '🌸', '🩷', '💞', '🐾', '🌟'];
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+
+            for (let i = 0; i < 60; i++) {
+                const particle = document.createElement('span');
+                particle.classList.add('burst-particle');
+                particle.textContent = burstEmojis[Math.floor(Math.random() * burstEmojis.length)];
+                particle.style.left = centerX + 'px';
+                particle.style.top = centerY + 'px';
+                particle.style.setProperty('--bx', (Math.random() - 0.5) * 700 + 'px');
+                particle.style.setProperty('--by', (Math.random() - 0.5) * 700 + 'px');
+                particle.style.setProperty('--br', (Math.random() * 720 - 360) + 'deg');
+                particle.style.animationDuration = (Math.random() * 1 + 1) + 's';
+                particle.style.fontSize = (Math.random() * 2.5 + 1.5) + 'rem';
+                celebrationBurst.appendChild(particle);
+                setTimeout(() => {
+                    if (particle.parentNode) particle.parentNode.removeChild(particle);
+                }, 1400);
+            }
+        }
+
+        // ============================================================
+        //  CONFETTI CANVAS
+        // ============================================================
+        function triggerConfetti() {
+            const canvas = confettiCanvas;
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const confettiPieces = [];
+            const colors = ['#ffb6c1', '#ff85a2', '#e8577a', '#ffc8d6', '#fff', '#ffe0ec', '#ffd1dc', '#ff9ab5', '#ff6b8a'];
+            const shapes = ['❤️', '🐱', '🐾', '✨', '💕', '🌸'];
+
+            for (let i = 0; i < 150; i++) {
+                confettiPieces.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    w: Math.random() * 12 + 6,
+                    h: Math.random() * 12 + 6,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    speedY: Math.random() * 3 + 2,
+                    speedX: (Math.random() - 0.5) * 3,
+                    rotation: Math.random() * 360,
+                    rotSpeed: (Math.random() - 0.5) * 8,
+                    opacity: 0.9,
+                    shape: Math.random() < 0.3 ? shapes[Math.floor(Math.random() * shapes.length)] : null,
+                });
+            }
+
+            let frame = 0;
+            const maxFrames = 200;
+
+            function animateConfetti() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                frame++;
+                confettiPieces.forEach(p => {
+                    p.y += p.speedY;
+                    p.x += p.speedX;
+                    p.rotation += p.rotSpeed;
+                    p.opacity -= 0.003;
+                    if (p.opacity < 0) p.opacity = 0;
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.rotation * Math.PI) / 180);
+                    ctx.globalAlpha = p.opacity;
+                    if (p.shape) {
+                        ctx.font = p.w + 'px sans-serif';
+                        ctx.fillText(p.shape, -p.w / 2, p.h / 2);
+                    } else {
+                        ctx.fillStyle = p.color;
+                        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                    }
+                    ctx.restore();
+                });
+                if (frame < maxFrames) {
+                    requestAnimationFrame(animateConfetti);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+
+            requestAnimationFrame(animateConfetti);
+        }
+
+        // ============================================================
+        //  GENTLE SPARKLES (for sad "no" finale)
+        // ============================================================
+        function triggerGentleSparkles() {
+            const sparkleEmojis = ['✨', '💫', '🐾', '🌸'];
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const sparkle = document.createElement('span');
+                    sparkle.classList.add('burst-particle');
+                    sparkle.textContent = sparkleEmojis[Math.floor(Math.random() * sparkleEmojis.length)];
+                    sparkle.style.left = Math.random() * 80 + 10 + '%';
+                    sparkle.style.top = Math.random() * 60 + 20 + '%';
+                    sparkle.style.setProperty('--bx', (Math.random() - 0.5) * 200 + 'px');
+                    sparkle.style.setProperty('--by', -(Math.random() * 150 + 50) + 'px');
+                    sparkle.style.setProperty('--br', (Math.random() * 180 - 90) + 'deg');
+                    sparkle.style.animationDuration = (Math.random() * 1.5 + 1.5) + 's';
+                    sparkle.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+                    celebrationBurst.appendChild(sparkle);
+                    setTimeout(() => {
+                        if (sparkle.parentNode) sparkle.parentNode.removeChild(sparkle);
+                    }, 2000);
+                }, i * 60);
+            }
+        }
+
+        // ============================================================
+        //  RESIZE HANDLER
+        // ============================================================
+        window.addEventListener('resize', () => {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+        });
+
+        // ============================================================
+        //  INITIAL SETUP
+        // ============================================================
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+
+        console.log('🐱💕 Hey Sadeepa! The page is ready!');
+        console.log('📧 EmailJS status:', emailJSReady ? '✅ Configured' : '⚠️ Not configured');
+        console.log('📧 Your email:', YOUR_EMAIL);
+        console.log('📧 Template 1 (first email):', EMAILJS_TEMPLATE_1, '- sends only {{answer}}');
+        console.log('📧 Template 2 (second email):', EMAILJS_TEMPLATE_2, '- sends {{answer}}, {{preference}}, {{availability}}');
+        console.log('✨ Flow: YES click → First email sent → Page 2 appears → Submit details → Second email sent');
+    </script>
+</body>
+</html>
